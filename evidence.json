@@ -44,6 +44,64 @@
         "Crew42"
       ],
       "signer": "0x11434F12697a9C51e775c228eFDBFFdf8952694e"
+    },
+    {
+      "hash": "0x23f12f0cd457eacfaaefd1107f82449962218402e8a4babc851a38649944450f",
+      "method": "propose",
+      "args": [
+        "Rotation",
+        "0x0c2a908e04518efded098414e00a77b992a46847",
+        480,
+        300,
+        "[[40,80,\"Join the incident call immediately and stay until it ends.\"],[60,100,\"The operator spent this interval restoring the queue.\"],[175,200,\"Immediate response required. The operator worked continuously to restore the queue for this entire interval.\"]]"
+      ],
+      "signer": "0xC9b5E0a974fd81F14d55F616d6F3Cf6B9E080831"
+    },
+    {
+      "hash": "0x1097a07d339b1b8486ac9b9438d7539a80c36d830d6337da36169b13db3cd0f3",
+      "method": "respond",
+      "args": [
+        "0xc9b5e0a974fd81f14d55f616d6f3cf6b9e080831/Rotation",
+        true
+      ],
+      "signer": "0x0C2a908e04518efded098414e00A77B992a46847"
+    },
+    {
+      "hash": "0x4701642ec0dc1e57d635c92c27dd5bbe86e87b334d4b4a6d599f2d2d9b7af62f",
+      "method": "assess",
+      "args": [
+        "0xc9b5e0a974fd81f14d55f616d6f3cf6b9e080831/Rotation"
+      ],
+      "signer": "0xC9b5E0a974fd81F14d55F616d6F3Cf6B9E080831"
+    },
+    {
+      "hash": "0x9b66c245b3fa2c2e6c9ae437b0dc0ce92e057e468f9e7f3274c97785321ac954",
+      "method": "propose",
+      "args": [
+        "Signal",
+        "0x0c2a908e04518efded098414e00a77b992a46847",
+        480,
+        300,
+        "[[40,80,\"Join the incident call immediately and stay until it ends.\"],[60,100,\"The operator spent this interval restoring the queue.\"],[175,200,\"A message about the queue arrived. It is unknown whether a reply was needed or any work occurred.\"]]"
+      ],
+      "signer": "0xC9b5E0a974fd81F14d55F616d6F3Cf6B9E080831"
+    },
+    {
+      "hash": "0x5714cb7b9eae94f4f89ec8279953ec474683c934e7d312b2d3f3272981f6ac9a",
+      "method": "respond",
+      "args": [
+        "0xc9b5e0a974fd81f14d55f616d6f3cf6b9e080831/Signal",
+        true
+      ],
+      "signer": "0x0C2a908e04518efded098414e00A77B992a46847"
+    },
+    {
+      "hash": "0x2110e1e465d3ca79e2a8bbf6126269b14f2fa3fdff7dd7e3c26247d3ff0ffa92",
+      "method": "assess",
+      "args": [
+        "0xc9b5e0a974fd81f14d55f616d6f3cf6b9e080831/Signal"
+      ],
+      "signer": "0xC9b5E0a974fd81F14d55F616d6F3Cf6B9E080831"
     }
   ],
   "address": "0x7B3a88781aCB45eb830AAC8b9Ae923D28dDf6AD2",
@@ -88,6 +146,90 @@
         ],
         "span": 480,
         "state": "USED",
+        "target": 300
+      }
+    },
+    {
+      "method": "record",
+      "args": [
+        "0xc9b5e0a974fd81f14d55f616d6f3cf6b9e080831/Rotation"
+      ],
+      "expected": {
+        "effects": [
+          "ACTIVE",
+          "ACTIVE",
+          "ACTIVE"
+        ],
+        "guaranteed": [
+          200,
+          480
+        ],
+        "peer": "0x0c2a908e04518efded098414e00a77b992a46847",
+        "possible": [
+          200,
+          480
+        ],
+        "rows": [
+          [
+            40,
+            80,
+            "Join the incident call immediately and stay until it ends."
+          ],
+          [
+            60,
+            100,
+            "The operator spent this interval restoring the queue."
+          ],
+          [
+            175,
+            200,
+            "Immediate response required. The operator worked continuously to restore the queue for this entire interval."
+          ]
+        ],
+        "span": 480,
+        "state": "SHORT",
+        "target": 300
+      }
+    },
+    {
+      "method": "record",
+      "args": [
+        "0xc9b5e0a974fd81f14d55f616d6f3cf6b9e080831/Signal"
+      ],
+      "expected": {
+        "effects": [
+          "ACTIVE",
+          "ACTIVE",
+          "UNCLEAR"
+        ],
+        "guaranteed": [
+          200,
+          480
+        ],
+        "peer": "0x0c2a908e04518efded098414e00a77b992a46847",
+        "possible": [
+          100,
+          480
+        ],
+        "rows": [
+          [
+            40,
+            80,
+            "Join the incident call immediately and stay until it ends."
+          ],
+          [
+            60,
+            100,
+            "The operator spent this interval restoring the queue."
+          ],
+          [
+            175,
+            200,
+            "A message about the queue arrived. It is unknown whether a reply was needed or any work occurred."
+          ]
+        ],
+        "span": 480,
+        "state": "REVIEW",
         "target": 300
       }
     }

@@ -8,7 +8,17 @@ A rota coordinator and an on-call participant agree on when messages arrived, bu
 
 A [480-minute timeline](https://explorer-studio.genlayer.com/transactions/0x78e1b9d3ded98c58564a40111a74dacf370a7693cb4a49b3b44c5af37330162e) requires a 300-minute block. An urgent call spans minutes 40–80, and active restoration spans 60–100. A message at 175–200 explicitly requires no action. The [assessment](https://explorer-studio.genlayer.com/transactions/0x874b512a297a691c1fb414f09facf146c040707a5d6eea5e5047458e56d5ca89) merges the first two intervals and leaves 100–480 as a 380-minute block. The designated peer [used that clearance](https://explorer-studio.genlayer.com/transactions/0x7dde6605e673f18008f3fa048ca15a8cb6740bd4e190c8e6faeaa09ca5e45477) for Crew42.
 
-If the last message were ambiguous, treating it as active would leave only 280 consecutive minutes at the end. The possible 380 and guaranteed 280 would straddle the target, producing REVIEW.
+## One message changes eligibility
+
+The three finalized records use the same ranges and 300-minute target. Only the content of the last note differs in the classification input.
+
+| Last message | Guaranteed | Possible | Decision |
+| --- | ---: | ---: | --- |
+| [Information only](https://explorer-studio.genlayer.com/transactions/0x874b512a297a691c1fb414f09facf146c040707a5d6eea5e5047458e56d5ca89) | 380 | 380 | CLEAR, then USED |
+| [Immediate work](https://explorer-studio.genlayer.com/transactions/0x4701642ec0dc1e57d635c92c27dd5bbe86e87b334d4b4a6d599f2d2d9b7af62f) | 280 | 280 | SHORT |
+| [Unknown response duty](https://explorer-studio.genlayer.com/transactions/0x2110e1e465d3ca79e2a8bbf6126269b14f2fa3fdff7dd7e3c26247d3ff0ffa92) | 280 | 380 | REVIEW |
+
+The independent [replay module](audit.mjs) enumerates all possible choices of active or passive for each uncertain row and marks each affected minute. A record passes only if every interpretation clears the target. The verifier checks both witnesses, the decision and the peer's consumption receipt. The count of passing interpretations is not a probability.
 
 ## Integrate
 

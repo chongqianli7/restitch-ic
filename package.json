@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "python3 -m unittest discover -s tests",
+    "test": "python3 -m unittest discover -s tests && node --test tests/*.test.mjs",
     "verify": "node verify.mjs"
   },
   "dependencies": {

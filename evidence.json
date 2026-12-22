@@ -1,0 +1,95 @@
+{
+  "network": 61999,
+  "transactions": [
+    {
+      "hash": "0xaa16a39969dc8a8cec1a6403ba4354291573f5a86732a4237583d70839483e2c",
+      "method": "deploy",
+      "args": [],
+      "signer": "0x398E1aF6548e49b0674dE35f4d2b883f69e9abDd"
+    },
+    {
+      "hash": "0x78e1b9d3ded98c58564a40111a74dacf370a7693cb4a49b3b44c5af37330162e",
+      "method": "propose",
+      "args": [
+        "Night",
+        "0x11434F12697a9C51e775c228eFDBFFdf8952694e",
+        480,
+        300,
+        "[[40,80,\"Join the incident call immediately and stay until it ends.\"],[60,100,\"The operator spent this interval restoring the queue.\"],[175,200,\"FYI only. Backup completed. No action or reply needed.\"]]"
+      ],
+      "signer": "0x398E1aF6548e49b0674dE35f4d2b883f69e9abDd"
+    },
+    {
+      "hash": "0xe761b5043ce8592ed5f310238f279225250bf86679a3c2b18956a2c449a10f34",
+      "method": "respond",
+      "args": [
+        "0x398e1af6548e49b0674de35f4d2b883f69e9abdd/Night",
+        true
+      ],
+      "signer": "0x11434F12697a9C51e775c228eFDBFFdf8952694e"
+    },
+    {
+      "hash": "0x874b512a297a691c1fb414f09facf146c040707a5d6eea5e5047458e56d5ca89",
+      "method": "assess",
+      "args": [
+        "0x398e1af6548e49b0674de35f4d2b883f69e9abdd/Night"
+      ],
+      "signer": "0x398E1aF6548e49b0674dE35f4d2b883f69e9abDd"
+    },
+    {
+      "hash": "0x7dde6605e673f18008f3fa048ca15a8cb6740bd4e190c8e6faeaa09ca5e45477",
+      "method": "consume",
+      "args": [
+        "0x398e1af6548e49b0674de35f4d2b883f69e9abdd/Night",
+        "Crew42"
+      ],
+      "signer": "0x11434F12697a9C51e775c228eFDBFFdf8952694e"
+    }
+  ],
+  "address": "0x7B3a88781aCB45eb830AAC8b9Ae923D28dDf6AD2",
+  "reads": [
+    {
+      "method": "record",
+      "args": [
+        "0x398e1af6548e49b0674de35f4d2b883f69e9abdd/Night"
+      ],
+      "expected": {
+        "effects": [
+          "ACTIVE",
+          "ACTIVE",
+          "PASSIVE"
+        ],
+        "guaranteed": [
+          100,
+          480
+        ],
+        "peer": "0x11434f12697a9c51e775c228efdbffdf8952694e",
+        "possible": [
+          100,
+          480
+        ],
+        "rota": "Crew42",
+        "rows": [
+          [
+            40,
+            80,
+            "Join the incident call immediately and stay until it ends."
+          ],
+          [
+            60,
+            100,
+            "The operator spent this interval restoring the queue."
+          ],
+          [
+            175,
+            200,
+            "FYI only. Backup completed. No action or reply needed."
+          ]
+        ],
+        "span": 480,
+        "state": "USED",
+        "target": 300
+      }
+    }
+  ]
+}
